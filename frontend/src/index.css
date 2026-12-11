@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { background: #09090B; }
+  body {
+    @apply bg-surface text-on-surface font-body min-h-screen antialiased;
+  }
+  ::selection { background: #CCFF00; color: #09090B; }
+  :focus-visible { outline: 2px solid #CCFF00; outline-offset: 2px; }
+  input, select, textarea { color-scheme: dark; }
+}
+
+@layer utilities {
+  .brutal-shadow-lime { box-shadow: 6px 6px 0px #CCFF00; }
+  .brutal-shadow-white { box-shadow: 5px 5px 0px #FAFAFA; }
+  .brutal-shadow-ash { box-shadow: 6px 6px 0px #27272A; }
+  .brutal-shadow-dark { box-shadow: 5px 5px 0px #09090B; }
+  .brutal-shadow-red { box-shadow: 5px 5px 0px #EF4444; }
+  .pitch-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(204, 255, 0, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(204, 255, 0, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 500;
+}
