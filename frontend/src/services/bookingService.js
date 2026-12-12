@@ -1,5 +1,6 @@
 import { delay } from './_delay'
 import { mockVenues, generateSlots } from '../data/mockVenues'
+import { useAdminStore } from '../store/useAdminStore'
 
 // Nanti ganti dengan: axios.get('/api/venues', { params })
 export const getVenues = ({ city, floor } = {}) => {
@@ -41,5 +42,9 @@ export const confirmBooking = ({ slot, venue, court, user, dpPercent = 50 }) => 
   })
 }
 
-export const submitPartnership = (payload) =>
-  delay({ ok: true, ticket: 'MITRA-' + Math.random().toString(36).slice(2, 7).toUpperCase(), payload }, 600)
+// Nanti: POST /api/partnerships (masuk antrean persetujuan Super Admin)
+export const submitPartnership = (payload) => {
+  const ticket = 'MITRA-' + Math.random().toString(36).slice(2, 7).toUpperCase()
+  useAdminStore.getState().addPartnerRequest(payload, ticket)
+  return delay({ ok: true, ticket, payload }, 600)
+}

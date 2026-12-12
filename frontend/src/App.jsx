@@ -14,6 +14,8 @@ import SparringPage from './pages/app/SparringPage'
 import LiveScoreboardPage from './pages/app/LiveScoreboardPage'
 import KlasemenProfilPage from './pages/app/KlasemenProfilPage'
 import GorDashboardPage from './pages/gor/GorDashboardPage'
+import AdminLayout from './layouts/admin/AdminLayout'
+import AdminDashboardPage from './pages/admin/AdminDashboardPage'
 import { useAuthStore, ROLES, roleHome } from './store/useAuthStore'
 
 // Pelindung rute: wajib login & sesuai peran
@@ -53,6 +55,12 @@ export default function App() {
       <Route element={<RequireRole roles={[ROLES.OWNER, ROLES.CASHIER]} />}>
         <Route path="/gor" element={<GorAdminLayout />}>
           <Route index element={<GorDashboardPage />} />
+        </Route>
+      </Route>
+
+      <Route element={<RequireRole roles={[ROLES.SUPER_ADMIN]} />}>
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboardPage />} />
         </Route>
       </Route>
 
