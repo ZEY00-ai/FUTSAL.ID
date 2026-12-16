@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('vanue_id')->constrained('venues')->cascadeOnDelete();
             $table->string('name');
             $table->string('sport_type');
-            $table->boolean('is_active')->default('true');
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }

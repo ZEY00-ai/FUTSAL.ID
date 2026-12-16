@@ -16,9 +16,10 @@ return new class extends Migration
             $table->foreignId('booking_id')->constrained('bookings')->cascadeOnDelete();
             $table->string('payment_method');
             $table->decimal('total_price',10,2);
-            $table->string('status',['pending','completed','failed'])->default('pending');
+            $table->enum('status',['pending','completed','failed'])->default('pending');
             $table->text('proof_url');
-            $table->timestamps('paid_at');
+            $table->timestamp('paid_at');
+            $table->timestamps();
         });
     }
 

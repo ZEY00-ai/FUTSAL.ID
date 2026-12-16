@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('no_hp');
             $table->string('password');
-            $table->string('role',['user','owner','admin'])->default('user');
+            $table->enum('role',['user','owner','admin'])->default('user');
             $table->timestamps();
         });
     }
